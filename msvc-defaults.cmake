@@ -30,3 +30,7 @@ set_target_properties(OpenAL PROPERTIES
 )
 target_include_directories(OpenAL INTERFACE ${CMAKE_SOURCE_DIR}/../pioneer-thirdparty/win32/include)
 set(OpenAL_FOUND ON)
+
+set(VULKAN_INCLUDE_DIRS FindVulkan)
+set(VULKAN_INCLUDE_DIRS $ENV{VULKAN_SDK}/Include)
+set(VULKAN_LIBRARIES $ENV{VULKAN_SDK}/Lib/vulkan-1.lib)
