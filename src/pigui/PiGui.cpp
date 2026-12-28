@@ -498,6 +498,7 @@ void Instance::Init(Graphics::Renderer *renderer)
 		Error("RENDERER_DUMMY is not a valid renderer, aborting.");
 		return;
 	case Graphics::RENDERER_OPENGL_3x:
+	case Graphics::RENDERER_SOKOL:
 		m_instanceRenderer->Initialize();
 		break;
 	}
@@ -610,6 +611,7 @@ void Instance::NewFrame()
 		Error("RENDERER_DUMMY is not a valid renderer, aborting.");
 		return;
 	case Graphics::RENDERER_OPENGL_3x:
+	case Graphics::RENDERER_SOKOL:
 		m_instanceRenderer->NewFrame();
 		break;
 	}
@@ -644,6 +646,7 @@ void Instance::Render()
 	case Graphics::RENDERER_DUMMY:
 		return;
 	case Graphics::RENDERER_OPENGL_3x:
+	case Graphics::RENDERER_SOKOL:
 		m_instanceRenderer->RenderDrawData(ImGui::GetDrawData());
 		break;
 	}
@@ -698,6 +701,7 @@ void Instance::Uninit()
 	case Graphics::RENDERER_DUMMY:
 		return;
 	case Graphics::RENDERER_OPENGL_3x:
+	case Graphics::RENDERER_SOKOL:
 		m_instanceRenderer->Shutdown();
 		break;
 	}

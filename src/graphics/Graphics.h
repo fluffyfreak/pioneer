@@ -18,6 +18,7 @@ namespace Graphics {
 	enum RendererType {
 		RENDERER_DUMMY,
 		RENDERER_OPENGL_3x,
+		RENDERER_SOKOL,
 		MAX_RENDERER_TYPE
 	};
 

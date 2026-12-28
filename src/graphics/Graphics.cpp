@@ -20,7 +20,8 @@ namespace Graphics {
 	{
 		static const char *s_rendererTypeNames[MAX_RENDERER_TYPE]{
 			"Dummy",
-			"Opengl 3.x"
+			"Opengl 3.x",
+			"Sokol"
 		};
 		return s_rendererTypeNames[rType];
 	}

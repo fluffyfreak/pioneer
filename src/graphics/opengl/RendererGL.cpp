@@ -65,7 +65,7 @@ namespace Graphics {
 		// ...x86/x64 we use newer OpenGL
 		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 2);
 #endif
-		
+
 		// Request core profile as we're uninterested in old fixed-function API
 		// also cannot initialise 3.x context on OSX with anything but CORE profile
 		SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
