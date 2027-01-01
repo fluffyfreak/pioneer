@@ -101,10 +101,15 @@ namespace Graphics {
 		bool FlushCommandBuffers() final { return true; }
 
 		bool DrawBuffer(const VertexArray *, Material *) final { return true; }
-		bool DrawBufferDynamic(VertexBuffer *, uint32_t, IndexBuffer *, uint32_t, uint32_t, Material *) final { return true; }
 		bool DrawMesh(MeshObject *, Material *) final { return true; }
 
-		void Draw(Span<VertexBuffer *const>, IndexBuffer *, Material *m, uint32_t, uint32_t) final {}
+		// Draw the given vertex buffer(s) + index buffer with the given material, optionally instanced.
+		// The number of elements drawn must be manually specified. At least one vertex buffer must be present,
+		// but the index buffer is not required.
+		// The specified offsets in the buffer bindings are elements, not bytes.
+		void Draw(Span<const BufferBinding<VertexBuffer>> vtxBuffers, BufferBinding<IndexBuffer> idx, Material *m,
+			uint32_t numElements, uint32_t numInstances = 1) final {}
+
 
 		Material *CreateMaterial(const std::string &s, const MaterialDescriptor &d, const RenderStateDesc &rsd, const VertexFormatDesc &vfd) final { return new Graphics::Vulkan::Material(rsd); }
 		Material *CloneMaterial(const Material *m, const MaterialDescriptor &d, const RenderStateDesc &rsd, const VertexFormatDesc &vfd) final { return new Graphics::Vulkan::Material(rsd); }
@@ -122,6 +127,8 @@ namespace Graphics {
 
 			return CreateMeshObject(desc, vertexBuffer, i);
 		}
+
+		BufferBinding<VertexBuffer> CreateTempVertexBuffer(uint32_t numElements, uint32_t stride) final { return nullptr; }
 
 		const RenderStateDesc &GetMaterialRenderState(const Graphics::Material *m) final { return static_cast<const Vulkan::Material *>(m)->rsd; }
 
